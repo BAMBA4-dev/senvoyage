@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Confirmation de réservation — SENVOYAGE" />
+  <title>Confirmation — SENVOYAGE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-32x32.png">
+</head>
+<body data-page="confirmation">
+
+  <!-- ▸ CONFETTI (injecté par script.js) -->
+  <div class="confetti-wrap" id="confettiWrap" aria-hidden="true"></div>
+
+  <!-- ▸ NAVBAR -->
+  <nav class="navbar" style="position:relative;z-index:201">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🦁</div>
+      <span class="brand-name">SEN<span>VOYAGE</span></span>
+    </a>
+    <div class="navbar-links">
+      <a href="index.html" class="nav-cta">Nouvelle recherche</a>
+    </div>
+    <!-- Hamburger mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="index.html">🔍 Nouvelle recherche</a>
+  </div>
+
+  <!-- ▸ CONFIRMATION -->
+  <div class="confirmation-container" style="position:relative;z-index:1">
+
+    <!-- Icône succès -->
+    <div class="confirm-icon-wrap" aria-hidden="true">✅</div>
+
+    <h1 class="confirm-title">Réservation confirmée !</h1>
+    <p class="confirm-sub">
+      Votre voyage est réservé. Présentez ce numéro à l'embarquement.
+    </p>
+
+    <!-- Numéro de réservation -->
+    <div class="booking-number-card">
+      <div class="booking-number-label">Numéro de réservation</div>
+      <div class="booking-number" id="confirmNumber" aria-live="polite">—</div>
+    </div>
+
+    <!-- Récapitulatif complet -->
+    <div class="confirm-recap">
+      <div class="confirm-recap-title">🎫 Détails du voyage</div>
+
+      <div class="confirm-route">
+        <div class="cr-city" id="confirmFrom">—</div>
+        <div class="cr-arrow">→</div>
+        <div class="cr-city" id="confirmTo">—</div>
+      </div>
+
+      <div class="confirm-grid">
+        <div class="confirm-item">
+          <div class="ci-label">Passager</div>
+          <div class="ci-value" id="confirmPassenger">—</div>
+        </div>
+        <div class="confirm-item">
+          <div class="ci-label">Téléphone</div>
+          <div class="ci-value" id="confirmPhone">—</div>
+        </div>
+        <div class="confirm-item">
+          <div class="ci-label">Compagnie</div>
+          <div class="ci-value" id="confirmCompany">—</div>
+        </div>
+        <div class="confirm-item">
+          <div class="ci-label">Départ → Arrivée</div>
+          <div class="ci-value" id="confirmHoraires">—</div>
+        </div>
+        <div class="confirm-item" style="grid-column:1/-1">
+          <div class="ci-label">Date du voyage</div>
+          <div class="ci-value" id="confirmDate">—</div>
+        </div>
+        <div class="confirm-item">
+          <div class="ci-label">Nb. passagers</div>
+          <div class="ci-value" id="confirmPassengers">—</div>
+        </div>
+      </div>
+
+      <div class="confirm-total">
+        <span class="ctl">💰 Total payé</span>
+        <span class="cta" id="confirmTotal">—</span>
+      </div>
+    </div>
+
+    <!-- Bouton retour accueil -->
+    <button class="btn-new-search" id="newSearchBtn">
+      <span>🔍</span> Faire une nouvelle recherche
+    </button>
+
+    <p class="confirm-note">
+      Un SMS de confirmation  vous sera envoyé sur le numéro renseigné.
+    </p>
+
+  </div><!-- /confirmation-container -->
+
+  <!-- ▸ FOOTER -->
+  <footer class="footer footer-mt" style="position:relative;z-index:1">
+    <div class="footer-flags">🇸🇳</div>
+    <p>© 2025 <strong>SENVOYAGE</strong> — Bonne route ! 🇸🇳</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

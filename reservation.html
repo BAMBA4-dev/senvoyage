@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Réservation de voyage — SENVOYAGE" />
+  <title>Réservation — SENVOYAGE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-32x32.png">
+</head>
+<body data-page="reservation">
+
+  <!-- ▸ NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🦁</div>
+      <span class="brand-name">SEN<span>VOYAGE</span></span>
+    </a>
+    <div class="navbar-links">
+      <a href="results.html">← Retour aux résultats</a>
+      <a href="index.html" class="nav-cta">Nouvelle recherche</a>
+    </div>
+    <!-- Hamburger mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="results.html">← Retour aux résultats</a>
+    <a href="index.html">🔍 Nouvelle recherche</a>
+  </div>
+
+  <!-- ▸ EN-TÊTE DE PAGE -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <a href="results.html">Résultats</a>
+        <span>›</span>
+        <span>Réservation</span>
+      </nav>
+      <h1>Finaliser votre réservation</h1>
+      <div class="route-info">
+        <span id="resFrom">—</span>
+        <span class="route-arrow">→</span>
+        <span id="resTo">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ FORMULAIRE + RÉCAPITULATIF -->
+  <div class="two-col">
+
+    <!-- Formulaire passager -->
+    <div class="res-form-card">
+      <div class="card-title"><span>📝</span> Informations passager</div>
+
+      <!--
+        FIX : le formulaire utilise le submit natif.
+        Les boutons internes n'ont PAS besoin de type="button"
+        sauf s'ils ne doivent pas soumettre.
+        .btn-confirm est le seul bouton submit du formulaire.
+      -->
+      <form id="reservationForm" novalidate autocomplete="on">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="firstName">Prénom *</label>
+            <input
+              type="text" id="firstName" class="form-input"
+              placeholder="Ex : Aminata"
+              autocomplete="given-name"
+            />
+            <span class="field-error" id="firstNameError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lastName">Nom *</label>
+            <input
+              type="text" id="lastName" class="form-input"
+              placeholder="Ex : Diallo"
+              autocomplete="family-name"
+            />
+            <span class="field-error" id="lastNameError"></span>
+          </div>
+        </div>
+
+        <div class="form-group-single">
+          <label class="form-label" for="phone">Numéro de téléphone *</label>
+          <input
+            type="tel" id="phone" class="form-input"
+            placeholder="Ex : 77 123 45 67"
+            autocomplete="tel"
+          />
+          <span class="phone-hint">📱 Formats acceptés : 77 123 45 67 · +221 77 123 45 67</span>
+          <span class="field-error" id="phoneError"></span>
+        </div>
+
+        
+
+        <!-- FIX : type="submit" explicite → soumission normale via addEventListener -->
+        <button type="submit" class="btn-confirm" id="btnConfirm">
+          <span>✅</span> Confirmer la réservation
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Récapitulatif du trajet -->
+    <aside class="recap-card">
+      <div class="card-title"><span>🎫</span> Récapitulatif</div>
+
+      <div class="recap-route">
+        <div class="recap-city" id="recapFrom">—</div>
+        <div class="recap-arrow-icon">✈</div>
+        <div class="recap-city" id="recapTo">—</div>
+      </div>
+
+      <div class="recap-row">
+        <span class="rl">🚌 Compagnie</span>
+        <span class="rv" id="recapCompany">—</span>
+      </div>
+      <div class="recap-row">
+        <span class="rl">📅 Date</span>
+        <span class="rv" id="recapDate">—</span>
+      </div>
+      <div class="recap-row">
+        <span class="rl">⏰ Horaires</span>
+        <span class="rv" id="recapHoraires">—</span>
+      </div>
+      <div class="recap-row">
+        <span class="rl">👥 Passagers</span>
+        <span class="rv" id="recapPassengers">—</span>
+      </div>
+      <div class="recap-row">
+        <span class="rl">💰 Tarif / pers.</span>
+        <span class="rv" id="recapPrice">—</span>
+      </div>
+
+      <div class="recap-total">
+        <span class="rl">Total à payer</span>
+        <span class="rv" id="recapTotal">—</span>
+      </div>
+
+      <ul class="recap-perks">
+        <li>✅ Confirmation instantanée</li>
+        <li>🔒 Paiement sécurisé sur place</li>
+        <li>📱 Billet envoyé par SMS</li>
+      </ul>
+    </aside>
+
+  </div><!-- /two-col -->
+
+  <!-- ▸ FOOTER -->
+  <footer class="footer footer-mt">
+    <div class="footer-flags">🇸🇳</div>
+    <p>© 2025 <strong>SENVOYAGE</strong> — Application de réservation.</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

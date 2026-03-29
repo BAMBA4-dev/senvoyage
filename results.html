@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Résultats de recherche — SENVOYAGE" />
+  <title>Résultats — SENVOYAGE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-32x32.png">
+</head>
+<body data-page="results">
+
+  <!-- ▸ NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🦁</div>
+      <span class="brand-name">SEN<span>VOYAGE</span></span>
+    </a>
+    <div class="navbar-links">
+      <a href="index.html">← Retour</a>
+      <a href="index.html" class="nav-cta">Nouvelle recherche</a>
+    </div>
+    <!-- Hamburger mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="index.html">🔍 Nouvelle recherche</a>
+  </div>
+
+  <!-- ▸ EN-TÊTE DE PAGE -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Résultats</span>
+      </nav>
+      <h1>Trajets disponibles</h1>
+      <div class="route-info">
+        <strong id="routeFrom">—</strong>
+        <span class="route-arrow">→</span>
+        <strong id="routeTo">—</strong>
+      </div>
+      <div class="trip-meta">
+        <span class="meta-chip">📅 <span id="routeDate">—</span></span>
+        <span class="meta-chip">👥 <span id="routePassengers">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ RÉSULTATS -->
+  <div class="results-container">
+    <div class="results-top">
+      <div class="results-count" id="resultsCount">Chargement…</div>
+      <div class="sort-control">
+        <span>Trier :</span>
+        <select id="sortSelect" aria-label="Trier les résultats">
+          <option value="price-asc">Prix ↑</option>
+          <option value="price-desc">Prix ↓</option>
+          <option value="time-asc">Heure départ</option>
+          <option value="duration-asc">Durée</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Les cartes de trajets sont injectées ici par script.js -->
+    <div id="tripsContainer"></div>
+
+    <div style="text-align:center;margin-top:28px">
+      <a href="index.html" class="btn-back">← Modifier la recherche</a>
+    </div>
+  </div>
+
+  <!-- ▸ FOOTER -->
+  <footer class="footer footer-mt">
+    <div class="footer-flags">🇸🇳</div>
+    <p>© 2025 <strong>SENVOYAGE</strong> — Application de réservation.</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SENVOYAGE — Réservez votre transport inter-régional au Sénégal facilement." />
+  <title>SENVOYAGE — Transport inter-régional au Sénégal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-32x32.png">
+</head>
+<body data-page="home">
+
+  <!-- ▸ NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🦁</div>
+      <span class="brand-name">SEN<span>VOYAGE</span></span>
+    </a>
+    <div class="navbar-links">
+      <a href="index.html">Accueil</a>
+      <a href="#destinations">Destinations</a>
+      <a href="index.html" class="nav-cta">Réserver</a>
+    </div>
+    <!-- Hamburger mobile -->
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="#destinations">🗺️ Destinations</a>
+    <a href="index.html">🎫 Réserver un trajet</a>
+  </div>
+
+  <!-- ▸ HERO + FORMULAIRE -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">🇸🇳 Plateforme de transport sénégalais</div>
+
+      <h1 class="hero-title">
+        Voyagez à travers<br>le <span class="accent">Sénégal</span>
+      </h1>
+      <p class="hero-subtitle">
+        Trouvez et réservez votre transport inter-régional en toute simplicité —
+        rapide, fiable et sécurisé.
+      </p>
+
+      <!-- CARTE DE RECHERCHE -->
+      <div class="search-card">
+        <div class="search-card-title">🔍 Rechercher un trajet</div>
+
+        <form id="searchForm" novalidate>
+
+          <!-- Ligne 1 : Départ / Arrivée -->
+          <div class="search-row search-row-2">
+            <div class="form-group">
+              <label for="from">📍 Lieu de départ</label>
+              <select id="from" class="form-control" required>
+                <option value="">-- Choisir une ville --</option>
+              </select>
+              <span class="error-msg" id="fromError"></span>
+            </div>
+            <div class="form-group">
+              <label for="to">🏁 Lieu d'arrivée</label>
+              <select id="to" class="form-control" required>
+                <option value="">-- Choisir une ville --</option>
+              </select>
+              <span class="error-msg" id="toError"></span>
+            </div>
+          </div>
+
+          <!-- Ligne 2 : Date / Aujourd'hui / Passagers -->
+          <div class="search-row search-row-3">
+            <div class="form-group">
+              <label for="date">📅 Date de voyage</label>
+              <input type="date" id="date" class="form-control" required />
+              <span class="error-msg" id="dateError"></span>
+            </div>
+            <div class="form-group" style="justify-content:flex-end">
+              <!-- label invisible pour aligner verticalement -->
+              <label style="opacity:0;pointer-events:none;user-select:none" aria-hidden="true">_</label>
+              <button type="button" class="btn-today" id="todayBtn">⚡ Aujourd'hui</button>
+            </div>
+            <div class="form-group">
+              <label for="passengers">👥 Passagers</label>
+              <select id="passengers" class="form-control">
+                <option value="1">1 passager</option>
+                <option value="2">2 passagers</option>
+                <option value="3">3 passagers</option>
+                <option value="4">4 passagers</option>
+                <option value="5">5 passagers</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-search">
+            <span>🔍</span> Rechercher les trajets disponibles
+          </button>
+
+        </form>
+      </div><!-- /search-card -->
+
+    </div>
+  </section>
+
+  <!-- ▸ FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feature-item"><span class="fi">🛡️</span> Réservation sécurisée</div>
+    <div class="feature-item"><span class="fi">⚡</span> Confirmation instantanée</div>
+    <div class="feature-item"><span class="fi">🏷️</span> Meilleurs tarifs garantis</div>
+    <div class="feature-item"><span class="fi">📞</span> Support 24h/24</div>
+  </div>
+
+  <!-- ▸ DESTINATIONS -->
+  <section class="section" id="destinations">
+    <div class="section-header">
+      <div class="section-label">Destinations populaires</div>
+      <h2 class="section-title">Explorez le <span>Sénégal</span></h2>
+    </div>
+
+    <div class="destinations-grid">
+      <div class="dest-card">
+        <div class="dest-emoji">🦁</div>
+        <div class="dest-name">Dakar</div>
+        <div class="dest-desc">Capitale vibrante, cœur économique et culturel du Sénégal.</div>
+        <span class="dest-tag">Capitale</span>
+      </div>
+      <div class="dest-card">
+        <div class="dest-emoji">🕌</div>
+        <div class="dest-name">Touba</div>
+        <div class="dest-desc">Cité sainte, destination spirituelle incontournable.</div>
+        <span class="dest-tag">Religieux</span>
+      </div>
+      <div class="dest-card">
+        <div class="dest-emoji">🌊</div>
+        <div class="dest-name">Ziguinchor</div>
+        <div class="dest-desc">Porte de la Casamance, nature luxuriante et hospitalité.</div>
+        <span class="dest-tag">Nature</span>
+      </div>
+      <div class="dest-card">
+        <div class="dest-emoji">🏝️</div>
+        <div class="dest-name">Saint-Louis</div>
+        <div class="dest-desc">Patrimoine mondial UNESCO, charme colonial unique.</div>
+        <span class="dest-tag">Patrimoine</span>
+      </div>
+      <div class="dest-card">
+        <div class="dest-emoji">🌅</div>
+        <div class="dest-name">Kaolack</div>
+        <div class="dest-desc">Carrefour commercial au cœur du Sénégal.</div>
+        <span class="dest-tag">Commerce</span>
+      </div>
+      <div class="dest-card">
+        <div class="dest-emoji">🏔️</div>
+        <div class="dest-name">Kédougou</div>
+        <div class="dest-desc">Cascades, mines d'or et éco-tourisme en pays Bassari.</div>
+        <span class="dest-tag">Aventure</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ▸ FOOTER -->
+  <footer class="footer">
+    <div class="footer-flags">🇸🇳</div>
+    <p>© 2025 <strong>SENVOYAGE</strong> — Plateforme de transport inter-régional au Sénégal.</p>
+    
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
